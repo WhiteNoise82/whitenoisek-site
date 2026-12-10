@@ -212,7 +212,16 @@ ul,ol{list-style:none}
 .rules .n{font-family:var(--mono);font-size:13px;color:var(--signal)}
 .rules b{font-weight:400;font-size:clamp(22px,2vw,28px);letter-spacing:-.025em}
 .rules p{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:var(--ink-2);max-width:640px;transition:color .3s var(--ease)}
-@media (hover:hover){.rules li:hover::after{transform:scaleX(1)}.rules li:hover p{color:var(--ink)}}
+.rules li.is-on::after{transform:scaleX(1)}.rules li.is-on p{color:var(--ink)}
+/* scroll stand-in for hover (main.js marks .is-on near the middle of the screen) */
+.btn-light.is-on{background:#fff}
+.btn-ghost.is-on{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.04)}
+.btn.is-on .arr{transform:translateX(3px)}
+.btn.is-on .arr:is([data-ne]){transform:translate(2px,-2px)}
+.link.is-on{background-image:linear-gradient(var(--signal),var(--signal))}
+.sheet.is-on .sheet-photo img{transform:scale(1.025)}
+.card.is-on{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.mail.is-on{background-size:100% 2px}
 .belief{margin-top:56px;font-weight:300;font-size:clamp(22px,2.2vw,30px);line-height:1.5;letter-spacing:-.025em;color:var(--ink);max-width:900px}
 .rules-sub{margin:120px 0 40px;font-weight:400;font-size:clamp(24px,2.4vw,34px);line-height:1.4;letter-spacing:-.03em;color:var(--ink);max-width:900px}
 .src-note{margin-top:20px;font-size:14px;line-height:1.6;color:var(--ink-3);max-width:900px}

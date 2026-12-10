@@ -83,6 +83,51 @@
     }
   }
 
+  /* ---------- rules: underline the row at the reading line (scroll), or under the pointer ---------- */
+  const rows = [...document.querySelectorAll('.rules li')];
+  if (rows.length) {
+    let current = null, ticking = false;
+    const setOn = (li) => {
+      if (li === current) return;
+      if (current) current.classList.remove('is-on');
+      current = li;
+      if (li) li.classList.add('is-on');
+    };
+    const pick = () => {
+      ticking = false;
+      const vh = innerHeight, line = vh * 0.55;
+      let best = null, bestD = Infinity;
+      for (const li of rows) {
+        const r = li.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const d = Math.abs(r.top + r.height / 2 - line);
+        if (d < bestD) { bestD = d; best = li; }
+      }
+      setOn(best && bestD < vh * 0.3 ? best : null);
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }, { passive: true });
+    addEventListener('resize', pick);
+    rows.forEach((li) => li.addEventListener('pointerenter', () => setOn(li)));
+    pick();
+  }
+
+  /* ---------- scroll stand-in for hover: buttons, cards, photo, mail light up near the middle ---------- */
+  const bandEls = [...document.querySelectorAll('main .btn, main .card, main .sheet, main .mail, main .link')];
+  if (bandEls.length) {
+    let bandTick = false;
+    const band = () => {
+      bandTick = false;
+      const vh = innerHeight;
+      for (const el of bandEls) {
+        const r = el.getBoundingClientRect();
+        const c = r.top + r.height / 2;
+        el.classList.toggle('is-on', c > vh * 0.3 && c < vh * 0.7);
+      }
+    };
+    addEventListener('scroll', () => { if (!bandTick) { bandTick = true; requestAnimationFrame(band); } }, { passive: true });
+    addEventListener('resize', () => { if (scrollY > 0) band(); });
+  }
+
   /* ---------- pipe rail length ---------- */
   const rail = document.querySelector('.pipe-rail');
   if (rail) {
@@ -316,12 +361,26 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
 
   const hero = canvas.parentElement;
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+  const mouse = { x: 0, y: 0, inside: false };
+  const aim = () => {
+    const r = canvas.getBoundingClientRect();
+    if (mouse.inside) {
+      // the page moved under a still mouse: re-aim from the same screen point
+      pointer.x = mouse.x - r.left; pointer.y = mouse.y - r.top;
       pointer.on = pointer.y < origin.y - 20;
-    });
-    hero.addEventListener('pointerleave', () => { pointer.on = false; });
+      return;
+    }
+    // no mouse on the hero (touch, or wheel only): the beam sweeps with the scroll
+    const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
+    if (p < 0.01 || r.bottom <= 0) { pointer.on = false; return; }
+    pointer.x = w * (0.10 + 0.50 * p);
+    pointer.y = Math.max(8, (origin.y - 20) * (0.15 + 0.45 * p));
+    pointer.on = true;
+  };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.inside = true; aim(); });
+    hero.addEventListener('pointerleave', () => { mouse.inside = false; pointer.on = false; });
   }
+  let aimTick = false;
+  addEventListener('scroll', () => { if (!aimTick) { aimTick = true; requestAnimationFrame(() => { aimTick = false; aim(); }); } }, { passive: true });
 })();
