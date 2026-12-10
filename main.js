@@ -83,9 +83,9 @@
     }
   }
 
-  /* ---------- rules: underline the row at the reading line (scroll), or under the pointer ---------- */
-  const rows = [...document.querySelectorAll('.rules li')];
-  if (rows.length) {
+  /* ---------- rows at the reading line: rules underline, pipe bar (scroll), or under the pointer ---------- */
+  const readingLine = (rows) => {
+    if (!rows.length) return;
     let current = null, ticking = false;
     const setOn = (li) => {
       if (li === current) return;
@@ -109,7 +109,9 @@
     addEventListener('resize', pick);
     rows.forEach((li) => li.addEventListener('pointerenter', () => setOn(li)));
     pick();
-  }
+  };
+  readingLine([...document.querySelectorAll('.rules li')]);
+  readingLine([...document.querySelectorAll('.pipe-list li')]);
 
   /* ---------- scroll stand-in for hover: buttons, cards, photo, mail light up near the middle ---------- */
   const bandEls = [...document.querySelectorAll('main .btn, main .card, main .sheet, main .mail, main .link')];
