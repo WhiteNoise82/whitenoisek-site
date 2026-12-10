@@ -2,273 +2,326 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WhiteNoise K | Owen (Ohsoung) Kwon 권오성</title>
-<meta name="description" content="라이다 기반 원격 센싱 응용 시스템 연구개발과 국가 R&D 기획·평가 경험을 가진 권오성의 전문성 소개 페이지">
-<style>
-  :root{
-    --bg:#0b1220; --panel:#111a2e; --line:#22304d; --text:#e6ecf5; --muted:#9fb0cc;
-    --accent:#3fb6ff; --accent2:#7cf0c8; --max:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  header.nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  header.nav b{letter-spacing:.02em}
-  header.nav nav a{color:var(--muted);margin-left:18px;font-size:14px}
-  header.nav nav a:hover{color:var(--text);text-decoration:none}
-  .hero{padding:96px 0 64px;border-bottom:1px solid var(--line);background:radial-gradient(900px 400px at 85% 0%,rgba(63,182,255,.18),transparent 60%)}
-  .eyebrow{color:var(--accent2);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-  h1{font-size:40px;line-height:1.3;margin:12px 0 16px}
-  .lead{font-size:18px;color:var(--muted);max-width:760px}
-  .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);color:var(--text);font-size:15px}
-  .btn.primary{background:var(--accent);color:#04121f;font-weight:700}
-  .btn:hover{text-decoration:none;opacity:.9}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .stat b{display:block;font-size:28px;color:var(--accent2)}
-  .stat span{color:var(--muted);font-size:14px}
-  section{padding:72px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:28px;margin:0 0 8px}
-  .sub{color:var(--muted);margin:0 0 32px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card h3{margin:0 0 8px;font-size:19px}
-  .card p{margin:0;color:var(--muted);font-size:15px}
-  .tag{display:inline-block;font-size:12px;color:var(--accent2);border:1px solid rgba(124,240,200,.4);border-radius:999px;padding:2px 10px;margin:0 6px 10px 0}
-  .case .meta{font-size:13px;color:var(--accent);margin-bottom:6px}
-  .case ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-  .timeline{border-left:2px solid var(--line);margin-left:8px}
-  .t-item{position:relative;padding:0 0 28px 24px}
-  .t-item:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-  .t-item .when{font-size:13px;color:var(--accent2)}
-  .t-item h3{margin:2px 0 4px;font-size:18px}
-  .t-item p{margin:0;color:var(--muted);font-size:15px}
-  .list{margin:0;padding-left:18px;color:var(--muted)}
-  .list li{margin-bottom:6px}
-  .soon{opacity:.75}
-  .note{font-size:13px;color:var(--muted);margin-top:16px}
-  footer{padding:40px 0;color:var(--muted);font-size:14px}
-  @media (max-width:860px){
-    h1{font-size:30px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .grid3,.grid2{grid-template-columns:1fr}
-    header.nav nav{display:none}
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>권오성 Owen Kwon · 하드웨어 개발, 리딩, PM | WhiteNoise K</title>
+<meta name="description" content="15년 동안 센서와 광학 하드웨어를 직접 만들어 온 엔지니어. 지금은 AI 에이전트와 함께 도플러 라이다를 직접 개발하면서 과제 기획, 지식재산, 홍보, 연구소 AX를 함께 맡고 있습니다. 국가·공공 R&D 30건 수행.">
+<meta name="theme-color" content="#060708">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whitenoisek.com/">
+<meta property="og:title" content="권오성 Owen Kwon · 하드웨어를 직접 만들고, 개발을 이끌고, 사업으로 연결합니다">
+<meta property="og:description" content="AI 에이전트와 함께 도플러 라이다를 개발하며 리딩과 PM을 맡고 있는 하드웨어 엔지니어. 국가·공공 R&D 30건 수행, 특허 등록 11건.">
+<meta property="og:image" content="https://whitenoisek.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="nav">
-  <div class="wrap">
-    <b>WhiteNoise K <span style="color:var(--muted);font-weight:400">· Owen (Ohsoung) Kwon</span></b>
-    <nav>
-      <a href="#story">소개</a>
-      <a href="#expertise">전문 분야</a>
-      <a href="#cases">대표 프로젝트</a>
-      <a href="#career">경력</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="WhiteNoise K, 처음으로">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="5" cy="9" r="1.1"/><circle cx="10" cy="20" r="1.1"/><circle cx="20" cy="6" r="1.1"/><circle cx="23" cy="18" r="1.1"/><circle cx="7" cy="15" r="1.1"/>
+        <path d="M3 24 L25 5" class="beam"/>
+        <circle cx="14.6" cy="12.8" r="2.1" class="hit"/>
+      </svg>
+      <span>WhiteNoise K</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#now">지금</a>
+      <a href="#path">걸어온 길</a>
+      <a href="#principles">일하는 방식</a>
+      <a href="#about">소개</a>
       <a href="#writing">글</a>
-      <a href="#resources">자료실</a>
-      <a href="#contact">연락</a>
     </nav>
+    <a class="btn btn-light btn-sm nav-cta" href="#contact">협업 문의<span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">메뉴 열기</span></button>
   </div>
 </header>
-
-<div class="hero">
-  <div class="wrap">
-    <div class="eyebrow">WhiteNoise K · Owen (Ohsoung) Kwon · 권오성</div>
-    <h1>라이다 기술을 과제로 만들고,<br>과제를 사업으로 연결합니다.</h1>
-    <p class="lead">좋은 기술이 과제가 되지 못하고, 좋은 과제가 사업이 되지 못하는 지점을 잇습니다. 도플러 라이다를 개발하고, 국가 R&amp;D 과제를 기획해 따내고, 그 결과를 사업으로 만들어 온 엔지니어입니다.</p>
-    <div class="cta">
-      <a class="btn primary" href="#writing">연재 글 읽기</a>
-      <a class="btn" href="#resources">자료 받기</a>
-      <a class="btn" href="#contact">자문·강의 문의</a>
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="메뉴" inert>
+  <div class="mmenu-scrim" data-close></div>
+  <div class="mmenu-panel">
+    <div class="mmenu-head">
+      <span class="mmenu-title">MENU</span>
+      <button class="mmenu-close" type="button" data-close aria-label="메뉴 닫기"><span aria-hidden="true"></span></button>
     </div>
-    <div class="stats">
-      <div class="stat"><b>15년+</b><span>센서·라이다 R&D 경력</span></div>
-      <div class="stat"><b>16인</b><span>KISTEP 2023 기술영향평가위원회 위원</span></div>
-      <div class="stat"><b>11건</b><span>특허 등록 (공동 발명)</span></div>
-      <div class="stat"><b>4편</b><span>학술지 논문</span></div>
+    <nav class="mmenu-nav" aria-label="모바일 메뉴">
+      <a href="#now"><i>01</i>지금</a>
+      <a href="#path"><i>02</i>걸어온 길</a>
+      <a href="#principles"><i>03</i>일하는 방식</a>
+      <a href="#about"><i>04</i>소개</a>
+      <a href="#writing"><i>05</i>글</a>
+    </nav>
+    <div class="mmenu-foot">
+      <a class="btn btn-light" href="#contact">협업 문의<span class="arr" aria-hidden="true">→</span></a>
+      <a class="mmenu-mail" href="mailto:owen@whitenoisek.com">owen@whitenoisek.com</a>
     </div>
   </div>
 </div>
 
-<section id="story">
-  <div class="wrap">
-    <h2>WhiteNoise K</h2>
-    <p class="sub">The noise that helps you focus.</p>
-    <div class="grid2">
-      <div class="card">
-        <h3>있어서 집중할 수 있는 소리</h3>
-        <p>백색 소음은 늘 곁에 있지만 잘 들리지 않습니다. 그런데 그 소리가 있어야 집중하고, 편히 쉴 수 있습니다. 회로와 센서를 만지는 하드웨어 개발자로 시작했고, 기술은 누군가의 문제를 풀 때 비로소 가치가 생긴다고 믿습니다. 드러나지 않아도 일이 잘 흘러가게 받쳐 주는 사람이 되고 싶습니다.</p>
-      </div>
-      <div class="card">
-        <h3>Owen (Ohsoung) Kwon · 권오성</h3>
-        <p>라이다 기반 원격 센싱 응용 시스템과 국가 R&D 기획·평가를 해왔습니다. 업무와 업무를 잇는 AI 자동화 브랜드 <a href="https://orbitlayer.co.kr">Orbit Layer</a>도 만들고 있습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<main id="main">
 
-<section id="expertise">
-  <div class="wrap">
-    <h2>전문 분야</h2>
-    <p class="sub">세 가지 경험이 한 사람 안에 있다는 것이 강점입니다.</p>
-    <div class="grid3">
-      <div class="card">
-        <span class="tag">Technology</span>
-        <h3>라이다 응용 시스템</h3>
-        <p>풍력터빈 나셀 라이다와 지상기반 윈드 라이다 같은 도플러 라이다, 단일광자 라이다 기반 원거리 가스 영상화. 광학계 설계부터 시스템 통합, 현장 검증까지.</p>
-      </div>
-      <div class="card">
-        <span class="tag">R&D Planning</span>
-        <h3>국가 R&D 기획·평가</h3>
-        <p>기술수요조사, 과제 기획과 제안, 수행 관리. KISTEP 기술영향평가·과학기술예측조사 위원, KEIT·IITP 과제 평가위원.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Business</span>
-        <h3>하드웨어 사업화</h3>
-        <p>사업본부장으로 BM·사업전략 수립, 방폭 인증, 현장 실증, 혁신제품 지정과 기업 인증 획득까지 기술을 시장으로 연결.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- 1. HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" aria-hidden="true" data-lidar></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-flutes" aria-hidden="true"></div>
 
-<section id="cases">
-  <div class="wrap">
-    <h2>대표 프로젝트</h2>
-    <p class="sub">공개된 자료로 확인 가능한 내용만 담았습니다.</p>
-    <div class="grid2">
-      <div class="card case">
-        <div class="meta">삼우티시에스 · 2025 ~ 현재</div>
-        <h3>도플러 라이다: 나셀 라이다 · 지상기반 윈드 라이다</h3>
-        <p>풍력터빈 운전과 풍력자원 관측을 위한 유입풍 계측 라이다의 연구개발·기술기획을 총괄합니다.</p>
-        <ul>
-          <li>신규 국가 R&D 수주: 풍속정확도 ±1.0%급 지상기반 도플러 윈드 라이다 상용화 (KETEP, 2026~2028)</li>
-          <li>나셀 라이다 등 연구장비 구축·운영</li>
-        </ul>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-enter style="--d:0"><span class="live" aria-hidden="true"></span>지금, AI 에이전트와 함께 라이다를 개발하고 있습니다</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="ln"><span data-enter style="--d:1">하드웨어를 직접 만들고,</span></span>
+          <span class="ln"><span data-enter style="--d:2">개발을 이끌고,</span></span>
+          <span class="ln"><span data-enter style="--d:3">사업으로 연결합니다.</span></span>
+        </h1>
+        <p class="lede" data-enter style="--d:5">15년 동안 센서와 광학 하드웨어를 직접 만들어 왔습니다. 연구원, 팀장, 본부장을 거쳐 지금은 AI 에이전트와 함께 도플러 라이다를 직접 개발하면서 과제 기획, 지식재산, 홍보, 연구소 AX를 함께 맡고 있습니다.</p>
+        <div class="actions" data-enter style="--d:6">
+          <a class="btn btn-light" href="#contact">협업 문의하기<span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#path">걸어온 길 보기</a>
+        </div>
       </div>
-      <div class="card case">
-        <div class="meta">삼우티시에스 · 2025 ~ 현재</div>
-        <h3>미세먼지·산불 감시 라이다 지식재산권 전담</h3>
-        <p>반경 5km를 30m 해상도로 스캔하는 미세먼지 스캐닝 라이다와 산불 조기감시 라이다의 특허 출원·관리를 맡고 있습니다.</p>
-        <ul>
-          <li>라이다 제품군 특허 출원·관리 전담</li>
-          <li>회사 인증·지정 획득 추진: 조달청 혁신제품(미세먼지 스캐닝 라이다, 2026.09), 글로벌 IP 스타기업(2026.04), 이노비즈 AA(2026.01)</li>
-        </ul>
-      </div>
-      <div class="card case">
-        <div class="meta">퀀텀센싱 · 2019 ~ 2025 · 양자사업본부장</div>
-        <h3>단일광자 라이다 기반 원거리 가스 영상화</h3>
-        <p>눈에 보이지 않는 가스 누출을 멀리서 영상으로 확인하는 시스템. 본부 사업 전반을 총괄했습니다.</p>
-        <ul>
-          <li>SWIR 3D 라이다, 원거리 가스 누출 감지 시스템 개발</li>
-          <li>방폭 설계·인증, LNG 터미널·수소충전소 현장 실증</li>
-          <li>ESG 경영 인증, 관련 특허 다수</li>
-        </ul>
-      </div>
-      <div class="card case">
-        <div class="meta">한국전자기계융합기술원 · 2012 ~ 2019</div>
-        <h3>정밀 센서·모니터링 시스템</h3>
-        <p>측정이 어려운 환경을 재는 센서와 제어기를 실무 연구원으로 개발했습니다.</p>
-        <ul>
-          <li>사출금형 캐비티 압력·온도 센서 노드와 전하 증폭기</li>
-          <li>웨이퍼 검사장비 제어기, 열화상 작업자 모니터링, 굴삭기 전복 감지</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="career">
-  <div class="wrap">
-    <h2>경력</h2>
-    <p class="sub">직급에 따라 맡은 범위를 그대로 적었습니다.</p>
-    <div class="timeline">
-      <div class="t-item"><div class="when">2025.03 ~ 현재</div><h3>삼우티시에스 기업부설연구소 · 책임연구원</h3><p>도플러 라이다(나셀·윈드) R&D·기술기획 총괄, 미세먼지·산불 라이다 지식재산권 전담, 국가 R&D 기획, 혁신제품 지정·이노비즈 AA·글로벌 IP 스타기업·칠곡군 스타기업 획득 추진</p></div>
-      <div class="t-item"><div class="when">2019.11 ~ 2025.03</div><h3>퀀텀센싱 양자사업본부 · 본부장 / 이사</h3><p>본부 사업 전반 총괄: BM·사업전략, 제품 개발, 인증, 실증과 사업화</p></div>
-      <div class="t-item"><div class="when">2012.06 ~ 2019.10</div><h3>한국전자기계융합기술원 고정밀센서기술센터 · 선임연구원</h3><p>국책 과제 연구내용 기획과 실무, 회로·전장·시스템 설계</p></div>
-      <div class="t-item"><div class="when">2011.03 ~ 2012.05</div><h3>서울테크노파크 차세대융합기술연구소 · 연구원</h3><p>공작기계 주축 열변위 센서·제어기 개발</p></div>
+      <dl class="hero-stats">
+        <div class="stat" data-enter style="--d:4">
+          <dt>하드웨어 개발</dt>
+          <dd><span class="num" data-count="15">15</span><span class="unit">년+</span></dd>
+        </div>
+        <div class="stat" data-enter style="--d:5">
+          <dt>국가·공공 R&amp;D 수행 <span class="sub">연구책임 4건</span></dt>
+          <dd><span class="num" data-count="30">30</span><span class="unit">건</span></dd>
+        </div>
+        <div class="stat" data-enter style="--d:6">
+          <dt>특허 등록 <span class="sub">공동 발명</span></dt>
+          <dd><span class="num" data-count="11">11</span><span class="unit">건</span></dd>
+        </div>
+      </dl>
     </div>
-    <div class="grid2" style="margin-top:24px">
-      <div class="card">
-        <h3>위원 활동</h3>
-        <ul class="list">
-          <li>KISTEP 제7회 과학기술예측조사 미래기술위원회 위원 (정보통신 그룹, 2026)</li>
-          <li>과기정통부·KISTEP 2023 기술영향평가(양자과학기술) 위원회 위원 (16인), 결과 단행본 「양자과학기술의 미래」(2024) 수록</li>
-          <li>KEIT·IITP 국가 R&amp;D 과제 평가위원 (2019~)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>학력</h3>
-        <ul class="list">
-          <li>서울과학기술대학교 NID융합대학원 석사 (나노IT생산시스템)</li>
-          <li>Northumbria University BS (Manufacturing System and Design Engineering)</li>
-          <li>서울과학기술대학교 산업정보시스템공학 학사</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="writing">
-  <div class="wrap">
-    <h2>글</h2>
-    <p class="sub">매주 짧은 글은 리멤버 커넥트와 링크드인에, 모아서 다듬은 긴 글은 이곳과 블로그에 올립니다.</p>
-    <div class="grid3">
-      <div class="card">
-        <span class="tag">연재 1</span>
-        <h3>평가위원이 알려주는 R&D 사업계획서</h3>
-        <p>첫 5분에 보는 것, 떨어지는 계획서의 공통점, 수요조사서 쓰는 법, 연차·최종평가 대응.</p>
+    <div class="wrap hero-foot" data-enter style="--d:8">
+      <span>권오성 · Owen (Ohsoung) Kwon</span>
+      <span class="tag">The noise that helps you focus.</span>
+    </div>
+  </section>
+
+  <!-- 2. NOW -->
+  <section class="sec now" id="now" aria-labelledby="now-title">
+    <div class="wrap now-grid">
+      <div class="now-copy">
+        <p class="label"><span>01</span>지금 하는 일</p>
+        <h2 id="now-title">직접 만들고, 기획하고,<br>연구소에 AI를 들입니다.</h2>
+        <p class="body">나셀 라이다를 요구·설계 결정부터 기구·회로 검증, 펌웨어, 계측·구동 시험까지 AI 에이전트와 함께 개발합니다. 결정은 제가 내리고, 질문과 실행, 검증은 에이전트가 맡습니다. 과제 기획, 지식재산, 홍보도 함께 맡고 있고, 이렇게 일하는 방식을 장비 개발 전반과 연구소 전체로 넓히는 AX를 추진하고 있습니다.</p>
+        <dl class="facts">
+          <div><dt>소속</dt><dd>삼우티시에스 기업부설연구소 · 책임연구원 (2025.03~)</dd></div>
+          <div><dt>개발</dt><dd>나셀 라이다 · 지상기반 도플러 윈드 라이다</dd></div>
+          <div><dt>과제</dt><dd>KETEP 지상기반 도플러 윈드 라이다 상용화 과제 기획·수주 (2026.07~2028.12, 주관)</dd></div>
+        </dl>
       </div>
-      <div class="card">
-        <span class="tag">연재 2</span>
-        <h3>라이다로 보이지 않는 것을 보기</h3>
-        <p>나셀 라이다와 풍력, 미세먼지 라이다와 측정소, 단일광자 라이다와 "양자 센싱"의 차이.</p>
+
+      <figure class="pipe" aria-label="지금 맡고 있는 다섯 가지 일">
+        <div class="pipe-head">
+          <span>지금 맡고 있는 일</span>
+          <span class="pipe-role">기업부설연구소</span>
+        </div>
+        <ol class="pipe-list">
+          <li class="is-hands"><span class="pipe-i">01</span><div><b>개발 <em>직접</em></b><span>나셀 라이다 요구·설계, 기구·회로 검증, 펌웨어, 계측 시험. AI 에이전트와 함께 만들고 결정은 직접</span></div></li>
+          <li><span class="pipe-i">02</span><div><b>과제 기획</b><span>국가 R&amp;D 기술수요조사와 과제 제안, 사업화 지원사업 기획</span></div></li>
+          <li><span class="pipe-i">03</span><div><b>지식재산</b><span>특허 출원·관리 전담, 지식재산경영인증 대응</span></div></li>
+          <li><span class="pipe-i">04</span><div><b>홍보</b><span>혁신제품·기업 인증과 포상 신청, 연구소 기술 홍보</span></div></li>
+          <li><span class="pipe-i">05</span><div><b>연구소 AX</b><span>AI 에이전트 개발 방식 확산, 연구소 지식베이스와 AI 검색, 반복 업무 자동화</span></div></li>
+        </ol>
+        <div class="pipe-rail" aria-hidden="true"><i></i></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. PATH -->
+  <section class="sec path" id="path" aria-labelledby="path-title" data-path>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span>02</span>걸어온 길</p>
+        <h2 id="path-title">자리가 바뀔 때마다,<br>보이는 것이 달라졌습니다.</h2>
+        <p class="tally"><b>국가·공공 R&amp;D 30건</b> 수행<i></i><b>연구책임 4건</b><i></i><b>민간 프로젝트 5건</b> 총괄</p>
       </div>
-      <div class="card">
-        <span class="tag">연재 3</span>
-        <h3>하드웨어 사업화 현장 노트</h3>
-        <p>방폭 인증, 해외 부품 소싱, 혁신제품 지정, 연구원이 BM까지 봐야 하는 이유.</p>
+
+      <div class="track" aria-hidden="true"><i class="track-fill"></i></div>
+      <ol class="stages">
+        <li class="stage">
+          <span class="when">2011.03 ~ 2019.10</span>
+          <h3>연구원</h3>
+          <p class="org">서울테크노파크 연구원<br>한국전자기계융합기술원 선임연구원</p>
+          <p class="what">참여연구원으로 센서·계측 장비의 기구·회로 설계와 임베디드 개발을 맡아 하드웨어 개발 경력을 쌓았습니다.</p>
+          <p class="count"><b>16건</b> 국가·공공 R&amp;D 참여</p>
+          <ul class="work"><li>300mm 웨이퍼 검사장비 제어기</li><li>사출금형 압력·온도 센서 노드</li><li>공작기계 주축 열변위 센서</li></ul>
+        </li>
+        <li class="stage">
+          <span class="when">2019.11 ~ 2023.02</span>
+          <h3>팀장</h3>
+          <p class="org">퀀텀센싱</p>
+          <p class="what">과제 개발 PM을 맡아 단일광자 라이다 기반 원거리 가스 영상화 제품 개발을 이끌었습니다.</p>
+          <ul class="work"><li>단일광자 라이다 광학계 설계</li><li>방폭 기구 설계와 인증</li><li>국가 R&amp;D 연구책임</li></ul>
+        </li>
+        <li class="stage">
+          <span class="when">2023.03 ~ 2025.03</span>
+          <h3>본부장</h3>
+          <p class="org">퀀텀센싱 양자사업본부장 · 이사</p>
+          <p class="what">사업을 책임지는 자리였습니다. BM과 사업전략을 세우고 현장 실증과 사업화를 총괄했습니다.</p>
+          <ul class="work"><li>LNG 터미널·수소충전소 현장 실증</li><li>민간 프로젝트 5건 총괄</li><li>ESG 경영 인증</li></ul>
+        </li>
+        <li class="stage is-now">
+          <span class="when">2025.03 ~ 현재</span>
+          <h3>책임연구원</h3>
+          <p class="org">삼우티시에스 기업부설연구소</p>
+          <p class="what">다시 손으로 만듭니다. AI 에이전트와 함께 도플러 라이다를 직접 개발하면서 과제 기획, 지식재산, 홍보, 연구소 AX를 함께 맡고 있습니다.</p>
+          <p class="count"><b>4건</b> 국가 R&amp;D 참여</p>
+        </li>
+      </ol>
+      <p class="path-note">퀀텀센싱 2019.11 ~ 2025.03 · 정부·공공 과제 10건 (연구책임 4건), 민간 프로젝트 5건</p>
+    </div>
+  </section>
+
+  <!-- 4. PRINCIPLES -->
+  <section class="sec principles" id="principles" aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span>03</span>일하는 방식</p>
+        <h2 id="pr-title">30건을 돌아보니, 과제가 흔들리는 지점은 거의 같았습니다.</h2>
+      </div>
+      <ol class="rules">
+        <li><span class="n">01</span><b>요구사항</b><p>일정은 개발이 느려서가 아니라, 요구사항이 늦게 고정돼서 밀립니다.</p></li>
+        <li><span class="n">02</span><b>측정 방법</b><p>정량 목표는 숫자만 쓰면 반쪽입니다. 어떻게 측정할지까지 첫 달에 정합니다.</p></li>
+        <li><span class="n">03</span><b>실증 조건</b><p>실증은 개발이 끝난 뒤 붙이는 단계가 아닙니다. 수요처와 검증 조건부터 합의합니다.</p></li>
+        <li><span class="n">04</span><b>인터페이스</b><p>참여기관이 많을수록 PM의 일은 기술보다 인터페이스입니다. 누가, 무엇을, 언제 넘기는지.</p></li>
+        <li><span class="n">05</span><b>사업화 판단</b><p>사업화 가능성은 최종평가가 아니라 연차 중간에 판단해야 방향을 바꿀 수 있습니다.</p></li>
+      </ol>
+      <p class="belief">직접 손으로 만들어 본 사람이 리딩을 하면,<br>이 다섯 가지를 조금 더 일찍 알아챌 수 있다고 믿습니다.</p>
+
+      <h3 class="rules-sub">AI 에이전트와 장비를 만들어 보니,<br>사람이 붙잡아야 할 지점도 분명했습니다.</h3>
+      <ol class="rules">
+        <li><span class="n">01</span><b>결정</b><p>모든 결정은 사람이 내립니다. 에이전트는 묻고, 실행하고, 검증합니다. 한 모델이 만든 것은 다른 모델이 다시 검토합니다.</p></li>
+        <li><span class="n">02</span><b>전제</b><p>검증이 아무리 정교해도 출발점인 전제는 검증하지 못합니다. 결정은 그 자리에서 기록하고, 빠진 값은 추론하지 말고 묻게 합니다.</p></li>
+        <li><span class="n">03</span><b>이해</b><p>코드가 검증을 통과해도 사람이 그 동작을 아는지는 검증되지 않습니다. 주석을 먼저 쓰고, 동작은 사람이 확인합니다.</p></li>
+      </ol>
+      <p class="belief">생각한 것을 곧바로 만들어 볼 수 있게 됐습니다.<br>다만 그것이 곧 팔 수 있는 제품을 뜻하지는 않습니다.</p>
+      <p class="src-note">위 내용은 2026 한국풍력에너지학회 추계학술대회 기획세션 발표 「AI 에이전트 기반 임베디드 장비 개발 프로세스의 자동화」에서 정리했습니다.</p>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT -->
+  <section class="sec about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="sheet">
+        <div class="sheet-photo"><img src="assets/owen.jpg" width="500" height="500" alt="권오성 프로필 사진" loading="lazy" decoding="async"></div>
+        <dl class="sheet-spec">
+          <div><dt>Name</dt><dd>Owen (Ohsoung) Kwon</dd></div>
+          <div><dt>Role</dt><dd>Hardware · Lead · PM</dd></div>
+          <div><dt>Since</dt><dd>2011</dd></div>
+          <div><dt>Based</dt><dd>Daegu, KR</dd></div>
+        </dl>
+        <div class="sheet-bar" aria-hidden="true"><span>WNK-01</span><span>REV 2026</span></div>
+      </figure>
+
+      <div class="about-copy">
+        <p class="label"><span>04</span>소개</p>
+        <h2 id="about-title">WhiteNoise K</h2>
+        <p class="motto">The noise that helps you focus.</p>
+        <p class="body">백색 소음은 늘 곁에 있어 잘 들리지 않지만, 그 소리가 있어야 집중하고 편히 쉴 수 있습니다. 드러나지 않아도 일이 잘 흘러가게 받쳐 주는 사람이 되고 싶어 지은 이름입니다.</p>
+        <p class="body">도플러 라이다는 공기 속 작은 입자에 부딪혀 돌아온 빛으로 바람을 잽니다. 첫 화면의 빛줄기는 그 장면을 옮긴 것입니다.</p>
+
+        <dl class="records">
+          <div><dt>위원</dt><dd>과기정통부·KISTEP 2023 기술영향평가(양자과학기술) 위원회 위원, 「양자과학기술의 미래」(2024) 수록</dd></div>
+          <div><dt>위원</dt><dd>KISTEP 제7회 과학기술예측조사 미래기술위원회 위원 (정보통신 그룹)</dd></div>
+          <div><dt>평가</dt><dd>KEIT·IITP 국가 R&amp;D 과제 평가위원 (2019~)</dd></div>
+          <div><dt>기록</dt><dd>등록 특허 11건 (공동 발명자)</dd></div>
+          <div><dt>학력</dt><dd>서울과학기술대학교 NID융합대학원 석사 (나노IT생산시스템)<br>Northumbria University BS (Manufacturing System and Design Engineering)<br>서울과학기술대학교 산업정보시스템공학 학사</dd></div>
+          <div><dt>함께</dt><dd>AI 에이전트로 장비 개발과 연구개발 공정을 자동화하는 AX 컨설팅·구축 브랜드 오빗레이어(Orbit Layer)를 만들고 있습니다.</dd></div>
+        </dl>
       </div>
     </div>
-    <p class="note">글 목록 링크는 연재가 올라가는 대로 추가합니다.</p>
-  </div>
-</section>
+  </section>
 
-<section id="resources">
-  <div class="wrap">
-    <h2>자료실</h2>
-    <p class="sub">바로 쓸 수 있는 실무 자료를 공유합니다.</p>
-    <div class="grid3">
-      <div class="card soon"><span class="tag">준비 중</span><h3>R&D 사업계획서 셀프 체크리스트</h3><p>평가위원 관점 20개 항목, 1페이지 PDF</p></div>
-      <div class="card soon"><span class="tag">준비 중</span><h3>라이다 응용 한 장 정리</h3><p>환경·풍력·가스 감시 라이다 비교표</p></div>
-      <div class="card soon"><span class="tag">준비 중</span><h3>발표·강의 자료</h3><p>R&D 기획 실무, 라이다 응용 사례</p></div>
+  <!-- 6. WRITING -->
+  <section class="sec writing" id="writing" aria-labelledby="wr-title">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="label"><span>05</span>글</p>
+          <h2 id="wr-title">매주 짧게 쓰고,<br>달마다 모아 다듬습니다.</h2>
+        </div>
+        <p class="body">짧은 글은 링크드인과 리멤버 커넥트에, 모아서 다듬은 긴 글은 이곳에 올립니다.</p>
+      </div>
+      <ul class="series">
+        <li class="card">
+          <span class="card-k">연재 1 · R&amp;D 기획·평가</span>
+          <h3>평가위원 시선으로 읽는 R&amp;D 사업계획서</h3>
+          <p>첫 5분에 보는 것, 떨어지는 계획서의 공통점, 수요조사서 쓰는 법, 연차·최종평가 대응.</p>
+          <span class="card-s">연재 준비 중</span>
+        </li>
+        <li class="card">
+          <span class="card-k">연재 2 · 하드웨어 개발</span>
+          <h3>하드웨어 개발 리딩·PM 노트</h3>
+          <p>요구사항 정의, 설계 리뷰, 일정과 리스크, 협력사·해외 부품 관리, 검증·실증 설계.</p>
+          <span class="card-s">연재 준비 중</span>
+        </li>
+        <li class="card">
+          <span class="card-k">연재 3 · 사업화</span>
+          <h3>하드웨어 사업화 현장 노트</h3>
+          <p>방폭 인증, 해외 부품 소싱, 혁신제품 지정, 연구원이 BM까지 봐야 하는 이유.</p>
+          <span class="card-s">연재 준비 중</span>
+        </li>
+        <li class="card">
+          <span class="card-k">연재 4 · AI 에이전트 개발</span>
+          <h3>AI 에이전트와 장비 개발 노트</h3>
+          <p>인터뷰로 정하는 요구·설계, 사람과 에이전트의 검증 분담, 암묵지를 드러내는 절차, 생성 코드를 사람이 이어받는 법.</p>
+          <span class="card-s">연재 준비 중</span>
+        </li>
+      </ul>
+      <div class="writing-foot">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/%EA%B6%8C%EC%98%A4%EC%84%B1-o-1736bb13b/" target="_blank" rel="noopener">링크드인에서 새 글 받아보기<span class="arr" aria-hidden="true">↗</span></a>
+        <p class="soon">준비 중인 자료 · R&amp;D 사업계획서 셀프 체크리스트 · 하드웨어 개발 일정·리스크 체크리스트</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="wrap">
-    <h2>연락</h2>
-    <p class="sub">이런 이야기라면 반갑습니다: 라이다·원격 센싱 협업, 국가 R&amp;D 과제 기획 자문, 강의와 기고 제안.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:owen@whitenoisek.com">owen@whitenoisek.com</a>
-      <a class="btn" href="https://profile.rememberapp.co.kr/">리멤버 프로필</a>
-      <a class="btn" href="#">링크드인</a>
+  <!-- 7. CONTACT -->
+  <section class="sec contact" id="contact" aria-labelledby="ct-title">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="contact-flutes" aria-hidden="true"></div>
+    <div class="wrap contact-in">
+      <p class="label"><span>06</span>연락</p>
+      <h2 id="ct-title">같이 풀 문제가 있다면,<br>편하게 연락 주세요.</h2>
+      <ul class="topics">
+        <li>하드웨어 개발·리딩·PM 협업</li>
+        <li>국가 R&amp;D 과제 기획 자문</li>
+        <li>AI 에이전트 기반 장비 개발 자문</li>
+        <li>강의와 기고 제안</li>
+      </ul>
+      <div class="mail-row">
+        <a class="mail" href="mailto:owen@whitenoisek.com">owen@whitenoisek.com</a>
+        <button class="btn btn-ghost btn-sm copy" type="button" data-copy="owen@whitenoisek.com">주소 복사</button>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-light" href="mailto:owen@whitenoisek.com">메일 보내기<span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/%EA%B6%8C%EC%98%A4%EC%84%B1-o-1736bb13b/" target="_blank" rel="noopener">링크드인 프로필<span class="arr" aria-hidden="true">↗</span></a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer>
-  <div class="wrap">© WhiteNoise K · Owen (Ohsoung) Kwon. 이 페이지의 프로젝트 내용은 공개 자료 기준이며, 소속 기관의 공식 입장과 다를 수 있습니다.</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 WhiteNoise K · Owen (Ohsoung) Kwon</span>
+    <span>프로젝트 내용은 공개 자료 기준이며, 소속 기관의 공식 입장과 다를 수 있습니다.</span>
+  </div>
 </footer>
 
+<script src="main.js" defer></script>
 </body>
 </html>
