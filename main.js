@@ -84,7 +84,7 @@
   }
 
   /* ---------- rows at the reading line: rules underline, pipe bar (scroll), or under the pointer ---------- */
-  const readingLine = (rows) => {
+  const readingLine = (rows, keep = false) => {
     if (!rows.length) return;
     let current = null, ticking = false;
     const setOn = (li) => {
@@ -103,15 +103,17 @@
         const d = Math.abs(r.top + r.height / 2 - line);
         if (d < bestD) { bestD = d; best = li; }
       }
-      setOn(best && bestD < vh * 0.3 ? best : null);
+      const hit = best && bestD < vh * 0.3 ? best : null;
+      if (hit || !keep) setOn(hit);
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }, { passive: true });
     addEventListener('resize', pick);
     rows.forEach((li) => li.addEventListener('pointerenter', () => setOn(li)));
+    if (keep) setOn(rows[0]);
     pick();
   };
   readingLine([...document.querySelectorAll('.rules li')]);
-  readingLine([...document.querySelectorAll('.pipe-list li')]);
+  readingLine([...document.querySelectorAll('.pipe-list li')], true); // always one bar: starts on 01, stays on the last row it reached
 
   /* ---------- scroll stand-in for hover: buttons, cards, photo, mail light up near the middle ---------- */
   const bandEls = [...document.querySelectorAll('main .btn, main .card, main .sheet, main .mail, main .link')];
