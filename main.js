@@ -1,32 +1,59 @@
+/* Enable only after both assets load. An unavailable portrait leaves the mark intact. */
+(() => {
+  const button = document.querySelector('[data-profile]');
+  if (!button) return;
+  const [mark, portrait] = button.querySelectorAll('.profile-face');
+  const status = button.parentElement.querySelector('[data-profile-status]');
+  const images = [...button.querySelectorAll('img')];
+  const enable = () => {
+    const missingMark = images[0].complete && !images[0].naturalWidth;
+    images[0].hidden = missingMark;
+    mark.classList.toggle('is-missing', missingMark);
+    button.disabled = !images.every(img => img.complete && img.naturalWidth > 0);
+    if (button.disabled) {
+      button.classList.add('instant');
+      button.classList.remove('show-photo');
+      mark.removeAttribute('aria-hidden');
+      portrait.setAttribute('aria-hidden','true');
+      button.setAttribute('aria-label', missingMark ? 'WhiteNoise K' : images[0].alt);
+      button.removeAttribute('aria-describedby');
+      status.textContent = '';
+    } else {
+      const back = button.classList.contains('show-photo');
+      button.setAttribute('aria-label',(back ? portrait : mark).querySelector('.flip-action').textContent.trim());
+      button.setAttribute('aria-describedby',back ? 'profile-back-desc' : 'profile-front-desc');
+    }
+  };
+  for (const img of images) {
+    img.addEventListener('load', enable);
+    img.addEventListener('error', enable);
+  }
+  enable();
+  button.addEventListener('click', event => {
+    button.classList.toggle('instant', event.detail === 0);
+    const back = button.classList.toggle('show-photo');
+    const visible = back ? portrait : mark;
+    const hidden = back ? mark : portrait;
+    hidden.setAttribute('aria-hidden','true');
+    visible.removeAttribute('aria-hidden');
+    button.setAttribute('aria-label',visible.querySelector('.flip-action').textContent.trim());
+    button.setAttribute('aria-describedby',back ? 'profile-back-desc' : 'profile-front-desc');
+    status.textContent = back ? status.dataset.back : status.dataset.front;
+  });
+})();
+
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   const STR = {
-    en: { open: 'Open menu', close: 'Close menu', copied: 'Copied', failed: 'Copy failed' },
-    ja: { open: 'メニューを開く', close: 'メニューを閉じる', copied: 'コピーしました', failed: 'コピーできませんでした' },
-    ko: { open: '메뉴 열기', close: '메뉴 닫기', copied: '복사했어요', failed: '복사 실패' }
+    en: { open: 'Open menu', close: 'Close menu' },
+    ja: { open: 'メニューを開く', close: 'メニューを閉じる' },
+    ko: { open: '메뉴 열기', close: '메뉴 닫기' }
   };
   const T = STR[root.lang.slice(0, 2)] || STR.ko;
 
-  /* ---------- hero entrance + counters ---------- */
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-in')));
-
-  const ease = (t) => 1 - Math.pow(2, -10 * t);
-  document.querySelectorAll('[data-count]').forEach((el) => {
-    const to = +el.dataset.count;
-    if (reduce) { el.textContent = to; return; }
-    el.textContent = '0';
-    const start = performance.now() + 500;
-    const dur = 1500;
-    const tick = (now) => {
-      const p = Math.min(1, Math.max(0, (now - start) / dur));
-      el.textContent = Math.round(ease(p) * to);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-
-  /* ---------- nav ---------- */
+  /* navigation */
   const nav = document.querySelector('[data-nav]');
   const onScroll = () => nav.classList.toggle('is-solid', scrollY > 24);
   onScroll();
@@ -59,17 +86,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setMenu(false, { restoreFocus: false }); });
-
-  /* ---------- copy e-mail ---------- */
-  document.querySelectorAll('[data-copy]').forEach((b) => {
-    const label = b.textContent;
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = T.copied; }
-      catch { b.textContent = T.failed; }
-      setTimeout(() => (b.textContent = label), 1800);
-    });
-  });
+  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setMenu(false, { restoreFocus: false }); });
 
   /* ---------- path progress (scroll moment inside its own section) ---------- */
   const path = document.querySelector('[data-path]');
@@ -104,6 +121,7 @@
       const vh = innerHeight, line = vh * 0.55;
       let best = null, bestD = Infinity;
       for (const li of rows) {
+        if (li.hidden) continue;
         const r = li.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) continue;
         const d = Math.abs(r.top + r.height / 2 - line);
@@ -121,8 +139,8 @@
   readingLine([...document.querySelectorAll('.rules li, .aitl li')]);
   readingLine([...document.querySelectorAll('.pipe-list li')], true); // always one bar: starts on 01, stays on the last row it reached
 
-  /* ---------- scroll stand-in for hover: buttons, cards, photo, mail light up near the middle ---------- */
-  const bandEls = [...document.querySelectorAll('main .btn, main .card, main .sheet, main .mail, main .link')];
+  /* ---------- scroll stand-in for hover: mail and links light up near the middle ---------- */
+  const bandEls = [...document.querySelectorAll('main .mail, main .link')];
   if (bandEls.length) {
     let bandTick = false;
     const band = () => {
@@ -138,259 +156,113 @@
     addEventListener('resize', () => { if (scrollY > 0) band(); });
   }
 
-  /* ---------- pipe rail length ---------- */
-  const rail = document.querySelector('.pipe-rail');
-  if (rail) {
-    const setRail = () => rail.style.setProperty('--rail-h', rail.offsetHeight + 'px');
-    setRail(); addEventListener('resize', setRail);
-  }
+})();
 
-  /* ---------- hero: Doppler lidar field ----------
-     Fine particles drift with the wind (the "white noise").
-     Laser beams sweep in a conical scan; particles crossing a beam light up,
-     warm when they move away from the lidar, cool when they come closer. */
-  const canvas = document.querySelector('[data-lidar]');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, dpr = 1, parts = [], t = 0, last = 0, raf = 0, visible = true;
-  const origin = { x: 0, y: 0 };
-  const pointer = { x: 0, y: 0, on: false, k: 0 };
-  const pulses = [];
-  let pulseClock = 0;
 
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const wind = (x, y, tt) => {
-    const s = 0.0017;
-    const u = 0.62 + 0.34 * Math.sin(y * s * 1.3 + tt * 0.21) + 0.22 * Math.cos((x + y) * s * 0.8 - tt * 0.17);
-    const v = 0.20 * Math.sin(x * s * 1.1 - tt * 0.23) + 0.16 * Math.cos(y * s * 2.1 + tt * 0.13 + x * s * 0.4);
-    return [u, v];
-  };
-  const spawn = (anywhere) => {
-    const z = Math.pow(Math.random(), 1.7) * 0.85 + 0.15;
-    return { x: anywhere ? rnd(0, w) : rnd(-40, -4), y: rnd(0, h), z, glow: 0, dop: 0, vx: 0, vy: 0 };
-  };
-  const resize = () => {
-    const r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.max(1, r.width); h = Math.max(1, r.height);
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const narrow = w < 700;
-    const mid = w >= 700 && w < 900;
-    const vh = Math.min(h, window.innerHeight || h);
-    origin.x = narrow ? w * 0.70 : mid ? w * 0.64 : w * 0.76;
-    origin.y = narrow ? vh * 0.36 : mid ? vh * 0.40 : h * 0.93;
-    const n = Math.min(narrow ? 1100 : 2800, Math.round((w * h) / (narrow ? 560 : 480)));
-    parts = Array.from({ length: n }, () => spawn(true));
-    bokeh = Array.from({ length: narrow ? 14 : 34 }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(3, 11), a: rnd(0.025, 0.09), s: rnd(0.15, 0.5) }));
-  };
-  let bokeh = [];
+/* Current section, year selector and email copy */
 
-  const beamsAt = (tt) => {
-    const narrow = w < 900;
-    const base = narrow ? -Math.PI * 0.60 : -Math.PI * 0.62; // pointing up and to the left
-    const spread = narrow ? 0.40 : 0.30;
-    const out = [];
-    for (let i = 0; i < 4; i++) {
-      const phi = tt * 0.32 + i * Math.PI / 2;
-      const a = base + spread * Math.cos(phi);
-      const front = 0.5 + 0.5 * Math.sin(phi); // nearer beam looks brighter
-      out.push({ a, dx: Math.cos(a), dy: Math.sin(a), b: 0.30 + 0.70 * front });
-    }
-    if (pointer.k > 0.01) {
-      const a = Math.atan2(pointer.y - origin.y, pointer.x - origin.x);
-      out.push({ a, dx: Math.cos(a), dy: Math.sin(a), b: pointer.k, focus: true });
-    }
-    return out;
-  };
+(() => {
+ const d=document, lang=d.documentElement.lang;
+ const size=d.querySelectorAll('.aitl li').length;
+ const dict={ko:['전체 '+size+'건','연도별 연구','건','주소를 복사했어요','선택된 주소를 복사해 주세요','메뉴'],en:['All '+size,'Research by year',' projects','Address copied','Copy the selected email address','Menu'],ja:['全'+size+'件','年別の研究','件','コピーしました','選択したアドレスをコピーしてください','メニュー']}[lang];
 
-  const PASSES = [[54, 0.020, '255,96,60'], [18, 0.055, '255,110,72'], [5, 0.16, '255,160,120'], [1.3, 0.85, '255,238,228']];
-  const drawBeam = (bm) => {
-    const L = Math.hypot(w, h) * 1.05;
-    const ex = origin.x + bm.dx * L, ey = origin.y + bm.dy * L;
-    const a = bm.b;
-    for (let i = 0; i < PASSES.length; i++) {
-      const [lw, al, c] = PASSES[i];
-      const g = ctx.createLinearGradient(origin.x, origin.y, ex, ey);
-      g.addColorStop(0, `rgba(${c},${al * a})`);
-      g.addColorStop(0.3, `rgba(${c},${al * 0.5 * a})`);
-      g.addColorStop(0.75, `rgba(255,90,54,${al * 0.12 * a})`);
-      g.addColorStop(1, 'rgba(255,90,54,0)');
-      ctx.strokeStyle = g; ctx.lineWidth = lw;
-      ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(ex, ey); ctx.stroke();
-    }
-  };
-  const drawHaze = (beams) => {
-    let lo = Infinity, hi = -Infinity;
-    for (let i = 0; i < Math.min(4, beams.length); i++) { lo = Math.min(lo, beams[i].a); hi = Math.max(hi, beams[i].a); }
-    const L = Math.hypot(w, h) * 0.95;
-    const g = ctx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, L);
-    g.addColorStop(0, 'rgba(255,120,80,0.05)');
-    g.addColorStop(0.35, 'rgba(255,90,54,0.016)');
-    g.addColorStop(1, 'rgba(255,90,54,0)');
-    ctx.fillStyle = g;
-    const margins = [-0.06, 0.02, 0.10, 0.2];
-    for (let i = 0; i < margins.length; i++) {
-      const m = margins[i];
-      ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.arc(origin.x, origin.y, L, lo - m, hi + m); ctx.closePath(); ctx.fill();
-    }
-  };
+ const nav=[...d.querySelectorAll('.nav-links a,.mmenu-nav a,.nav-cta,.mmenu-foot a[href="#contact"]')], sections=[...d.querySelectorAll('main > section[id]')];
+ let at=null,awaiting=false;
+ function point(){awaiting=false;let now='';for(const s of sections){if(s.getBoundingClientRect().top<=innerHeight*.32)now='#'+s.id}if(scrollY+innerHeight>=d.documentElement.scrollHeight-3)now='#contact'; if(now===at)return;at=now;for(const el of nav){if(el.getAttribute('href')===now)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')}}
+ function align(){if(!awaiting){awaiting=true;requestAnimationFrame(point)}}addEventListener('scroll',align,{passive:true});addEventListener('resize',align);point();
+ const box=d.querySelector('.aitl'),entries=[...box.querySelectorAll('li')],yearOf=el=>el.querySelector('.y').textContent.trim(),years=[...new Set(entries.map(yearOf))];
+ const strip=d.createElement('div');strip.className='axis';strip.setAttribute('role','radiogroup');strip.setAttribute('aria-label',dict[1]);
+ const ticker=d.createElement('div');ticker.className='year-focus';ticker.setAttribute('aria-hidden','true');
+ const notice=d.createElement('span');notice.className='screen-only';notice.setAttribute('aria-live','polite');notice.setAttribute('aria-atomic','true');
+ const ticks=years.concat('*').map((year,i)=>{const b=d.createElement('button');b.type='button';b.textContent=year==='*'?dict[0]:year;b.setAttribute('role','radio');b.dataset.y=year;b.setAttribute('aria-controls','filtered-studies');b.addEventListener('click',()=>choose(i,false));strip.append(b);return b});
+ box.id='filtered-studies';box.before(strip,notice);box.prepend(ticker);
+ function choose(i,focus){const key=ticks[i].dataset.y,all=key==='*';let count=0;for(const item of entries){item.hidden=!(all||yearOf(item)===key);if(!item.hidden)count++}
+   ticks.forEach((e,z)=>{e.setAttribute('aria-checked',String(i===z));e.tabIndex=i===z?0:-1});box.classList.toggle('focused',!all);ticker.textContent=all?'':key;notice.textContent=(all?dict[0]:key+', '+count+(lang==='en'&&count===1?' project':dict[2]));if(focus)ticks[i].focus({preventScroll:true});align()}
+ strip.addEventListener('keydown',e=>{const i=ticks.indexOf(e.target);if(i===-1)return;let j=({ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1,Home:0,End:ticks.length-1})[e.key];if(j===undefined)return;e.preventDefault();choose((j+ticks.length)%ticks.length,true)});
+ if (years.length) choose(years.length-1,false);
+ const copy=d.querySelector('[data-copy]'),mail=d.querySelector('.mail');const result=d.createElement('p');result.className='copy-result';result.setAttribute('role','status');copy.after(result);let timer;
+ copy.addEventListener('click',async()=>{clearTimeout(timer);try{await navigator.clipboard.writeText(copy.dataset.copy);result.textContent=dict[3]}catch{let range=d.createRange();range.selectNodeContents(mail);let selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);result.textContent=dict[4]}timer=setTimeout(()=>{result.textContent=''},4400)});
+})();
 
-  const step = (dt, draw) => {
-    t += dt;
-    pointer.k += ((pointer.on ? 1 : 0) - pointer.k) * Math.min(1, dt * 3);
-    const beams = beamsAt(t);
-    const k = dt * 60;
+/* Light passing through the two particle fields of the WhiteNoise K mark */
 
-    if (draw) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      drawHaze(beams);
-      for (let i = 0; i < bokeh.length; i++) {
-        const b = bokeh[i];
-        b.x += b.s * k * 0.6; if (b.x - b.r > w) { b.x = -b.r; b.y = rnd(0, h); }
-        ctx.fillStyle = `rgba(230,232,236,${b.a})`;
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      }
-      beams.forEach(drawBeam);
-      // emitted pulses
-      pulseClock += dt;
-      if (pulseClock > 0.55) { pulseClock = 0; const bi = Math.floor(Math.random() * Math.min(4, beams.length)); pulses.push({ i: bi, d: 0 }); }
-      for (let i = pulses.length - 1; i >= 0; i--) {
-        const p = pulses[i]; p.d += dt * 520;
-        const bm = beams[p.i]; if (!bm || p.d > Math.hypot(w, h)) { pulses.splice(i, 1); continue; }
-        const px = origin.x + bm.dx * p.d, py = origin.y + bm.dy * p.d;
-        const fade = Math.max(0, 1 - p.d / (Math.hypot(w, h) * 0.8));
-        const tl = 26;
-        const gp = ctx.createLinearGradient(px - bm.dx * tl, py - bm.dy * tl, px, py);
-        gp.addColorStop(0, 'rgba(255,200,170,0)');
-        gp.addColorStop(1, `rgba(255,235,225,${0.85 * fade * bm.b})`);
-        ctx.strokeStyle = gp; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(px - bm.dx * tl, py - bm.dy * tl); ctx.lineTo(px, py); ctx.stroke();
+(() => {
+ const canvas=document.querySelector('[data-lidar]'); if(!canvas) return;
+ const ctx=canvas.getContext('2d',{alpha:true}); if(!ctx || !document.querySelector('.motion'))return;
+ const zone=canvas.closest('.hero'),button=zone.querySelector('.motion');
+ button.hidden=false;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const labels={ko:['빛 움직임 멈추기','빛 움직임 재생'],ja:['光の動きを停止','光の動きを再生'],en:['Pause light animation','Play light animation']}[document.documentElement.lang];
+ const sheets=[document.createElement('canvas'),document.createElement('canvas')];
+ let w,h,d,r,px,py,side,compact,view=true,playing=!reduced.matches,frame=0,last=0,t=0,cx=0,cy=0,tx=0,ty=0,seed=319,particles=[];
+ const rnd=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+ const normal=()=>rnd()+rnd()+rnd()-1.5;
+ const exp=Math.exp,sin=Math.sin,cos=Math.cos;
+ const dot=(g,x,y,k)=>g.fillRect(x-k*.5,y-k*.5,k,k);
+ const glow=(g,x,y,rgb,rad,alpha)=>{const m=g.createRadialGradient(x,y,0,x,y,rad);for(const [at,a] of [[0,1],[.14,.68],[.45,.24],[1,0]])m.addColorStop(at,'rgba('+rgb+','+a*alpha+')');g.fillStyle=m;g.fillRect(x-rad,y-rad,rad*2,rad*2)};
+ function prepare(layer){
+   const image=sheets[layer],g=image.getContext('2d');image.width=Math.ceil(w*d); image.height=Math.ceil(h*d);g.setTransform(d,0,0,d,0,0);
+   g.globalCompositeOperation='lighter';g.translate(px,py);g.scale(r,r);
+   const fine=layer===0;
+   if(fine){glow(g,34,13,'140,152,174',275,.075); glow(g,0,0,'255,84,30',176,.16);}
+   const count=fine? (compact?21200:46500):(compact?5400:12700);
+   for(let j=0;j<count;j++){
+     let u=-450+rnd()*960, v=normal()*1.22;
+     if(!fine) v*=1.36;
+     let x=u+v*28;
+     const depth=sin(u*.008-1.18+v*.76), f=exp(-(((u-136)/190)**2));
+     let y= -49*sin(u*.011+v*1.65) + 24*sin(u*.021-v*.6)-u*.039 + v*(55+47*sin(u*.011+.32)) - (84+35*v)*f + 45 + 32*sin(u*.007+v*2.4);
+     if(!fine) y=-y*.75+39*sin(u*.012+v*.18)+3+v*35;
+     const width=fine?2.2+6*Math.abs(v):7+22*rnd();
+     x+=normal()*width; y+=normal()*width;
+     const edge=Math.min(1,Math.max(0,(x+452)/285)),fade=Math.min(1,edge*edge)*Math.min(1,(510-x)/110);
+     const distance=Math.abs(y+.804*x), warmth=exp(-distance/56)*exp(-Math.abs(x)/150);
+     const intensity=(.06+Math.pow(rnd(),2.4)*.71)*fade*(fine?.95:.59)*(.74+.26*depth);
+     const size=(fine?.58:.72)+Math.pow(rnd(),4)*(fine?1.18:1.45);
+     if(intensity<.01)continue;
+     g.globalAlpha=Math.min(1,intensity*(1+warmth*.8));
+     g.fillStyle=warmth>rnd()*.8?(rnd()>.4?'#ff7945':'#ffb286'):(rnd()>.66?'#fffefa':'#b8c7d9');dot(g,x,y,size);
+   }
+   if(fine){
+    for(let a=0;a<43;a++){
+      const u=(a-21)/21;
+      for(let x=-385;x<485;x+=1.85+1.5*rnd()){
+        const y=-86*sin(x*.0108+.16+u*1.2) +39*sin(x*.015+.3*u) +u*68 + u*47*sin(x*.014)-x*.05+10+normal()*(1+Math.abs(u)*4);
+        let amp=Math.max(0,Math.min(1,(x+385)/220))*(1-Math.abs(u)*.7);
+        g.fillStyle=Math.abs(y+x*.804)<48?'#ff9064':'#e0e6ec';g.globalAlpha=amp*(.1+.48*rnd());dot(g,x,y,.6+rnd()*.66);
       }
     }
-
-    // particles
-    const dim = [[], [], []];
-    const lit = [];
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i];
-      const [u, v] = wind(p.x, p.y, t);
-      const sp = 0.45 + 0.9 * p.z;
-      p.vx = u * sp; p.vy = v * sp;
-      p.x += p.vx * k; p.y += p.vy * k;
-      if (p.x > w + 20 || p.y < -30 || p.y > h + 30) { Object.assign(p, spawn(false)); continue; }
-      const rx = p.x - origin.x, ry = p.y - origin.y;
-      for (let j = 0; j < beams.length; j++) {
-        const bm = beams[j];
-        const along = rx * bm.dx + ry * bm.dy;
-        if (along <= 0) continue;
-        const perp = Math.abs(rx * bm.dy - ry * bm.dx);
-        const thr = 3 + 6 * p.z + (bm.focus ? 3 : 0);
-        if (perp < thr) {
-          const s = (1 - perp / thr) * bm.b;
-          if (s > p.glow) { p.glow = s; p.dop = (p.vx * bm.dx + p.vy * bm.dy); }
-        }
-      }
-      p.glow *= Math.pow(0.935, k);
-      if (!draw) continue;
-      if (p.glow > 0.03) lit.push(p);
-      else dim[p.z < 0.4 ? 0 : p.z < 0.7 ? 1 : 2].push(p);
-    }
-    if (!draw) return;
-
-    ctx.globalCompositeOperation = 'source-over';
-    const alphas = [0.22, 0.36, 0.58];
-    for (let b = 0; b < 3; b++) {
-      ctx.fillStyle = `rgba(222,226,232,${alphas[b]})`;
-      ctx.beginPath();
-      const arr = dim[b];
-      for (let i = 0; i < arr.length; i++) {
-        const p = arr[i]; const s = 0.6 + 1.3 * p.z;
-        ctx.rect(p.x, p.y, s, s);
-      }
-      ctx.fill();
-    }
-    ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < lit.length; i++) {
-      const p = lit[i];
-      const g = p.glow;
-      const warm = p.dop >= 0;
-      const c = warm ? '255,120,80' : '150,205,255';
-      const tail = 3 + 10 * g;
-      const n = Math.hypot(p.vx, p.vy) || 1;
-      ctx.fillStyle = `rgba(${c},${0.16 * g})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 2 + 6 * g * p.z, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = `rgba(${c},${0.9 * g})`;
-      ctx.lineWidth = 0.9 + 1.5 * p.z;
-      ctx.beginPath(); ctx.moveTo(p.x - (p.vx / n) * tail, p.y - (p.vy / n) * tail); ctx.lineTo(p.x, p.y); ctx.stroke();
-      ctx.fillStyle = `rgba(255,250,244,${g})`;
-      const s = 1.2 + 1.8 * p.z * g;
-      ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
-    }
-    // the instrument
-    const og = ctx.createRadialGradient(origin.x, origin.y, 0, origin.x, origin.y, 140);
-    og.addColorStop(0, 'rgba(255,236,226,.9)');
-    og.addColorStop(0.06, 'rgba(255,170,130,.55)');
-    og.addColorStop(0.3, 'rgba(255,100,64,.16)');
-    og.addColorStop(1, 'rgba(255,90,54,0)');
-    ctx.fillStyle = og;
-    ctx.beginPath(); ctx.arc(origin.x, origin.y, 140, 0, Math.PI * 2); ctx.fill();
-    const fl = ctx.createLinearGradient(origin.x - 180, origin.y, origin.x + 180, origin.y);
-    fl.addColorStop(0, 'rgba(255,120,80,0)'); fl.addColorStop(0.5, 'rgba(255,200,170,.35)'); fl.addColorStop(1, 'rgba(255,120,80,0)');
-    ctx.fillStyle = fl; ctx.fillRect(origin.x - 180, origin.y - 0.75, 360, 1.5);
-    ctx.globalCompositeOperation = 'source-over';
-  };
-
-  const frame = (now) => {
-    raf = 0;
-    if (!visible || document.hidden) return;
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-    last = now;
-    step(dt, true);
-    raf = requestAnimationFrame(frame);
-  };
-  const start = () => { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } };
-
-  resize();
-  if (reduce) {
-    for (let i = 0; i < 160; i++) step(1 / 60, false);
-    step(1 / 60, true);
-  } else {
-    for (let i = 0; i < 90; i++) step(1 / 60, false);
-    start();
-  }
-  requestAnimationFrame(() => canvas.classList.add('is-on'));
-
-  let rt = 0;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { resize(); for (let i = 0; i < 60; i++) step(1 / 60, false); if (reduce) step(1 / 60, true); }, 120);
-  });
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(canvas);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
-
-  const hero = canvas.parentElement;
-  const mouse = { x: 0, y: 0, inside: false };
-  const aim = () => {
-    const r = canvas.getBoundingClientRect();
-    if (mouse.inside) {
-      // the page moved under a still mouse: re-aim from the same screen point
-      pointer.x = mouse.x - r.left; pointer.y = mouse.y - r.top;
-      pointer.on = pointer.y < origin.y - 20;
-      return;
-    }
-    // no mouse on the hero (touch, or wheel only): the beam sweeps with the scroll
-    const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
-    if (p < 0.01 || r.bottom <= 0) { pointer.on = false; return; }
-    pointer.x = w * (0.10 + 0.50 * p);
-    pointer.y = Math.max(8, (origin.y - 20) * (0.15 + 0.45 * p));
-    pointer.on = true;
-  };
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.inside = true; aim(); });
-    hero.addEventListener('pointerleave', () => { mouse.inside = false; pointer.on = false; });
-  }
-  let aimTick = false;
-  addEventListener('scroll', () => { if (!aimTick) { aimTick = true; requestAnimationFrame(() => { aimTick = false; aim(); }); } }, { passive: true });
+   }
+ }
+ function fit(){
+  const b=canvas.getBoundingClientRect();w=b.width;h=b.height;if(!w||!h)return;compact=innerWidth<=840;d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+  side=Math.min(1560,w); r=compact?Math.min(w/548,h/340):Math.min(side/1270,h/670);px=compact?w*.57:w*.5+side*.265;py=compact?h*.54:h*.493;
+  seed=83;prepare(0);prepare(1);
+  particles=Array.from({length:compact?210:520},()=>({x:normal()*370,y:normal()*227,z:rnd(),s:rnd(),p:rnd()*6.28}));
+  paint();
+ }
+ function paint(){
+   if(!w||!h||!sheets.every(s=>s.width&&s.height))return;const g=ctx;g.globalAlpha=1;g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+   const drift=sin(t*.37)*9+cx*10,rise=cos(t*.43)*7+cy*14;
+   g.drawImage(sheets[0],drift*r,rise*r,w,h);g.drawImage(sheets[1],-1.3*drift*r,-rise*.9*r,w,h);
+   g.save();g.translate(px,py);g.scale(r,r);
+   const x0=sin(t*.27)*12+cx*72,y0=-.804*x0+cy*28+sin(t*.43)*8;
+   for (const p of particles){const x=p.x+19*sin(t*.26+p.p)+cx*p.z*18,y=p.y+12*cos(t*.31+p.p)+cy*p.z*13;
+     const dist=Math.abs(y-y0+(x-x0)*.804),q=exp(-dist*.05);g.fillStyle=q>.25?'#ff995e':'#e8ebe9';g.globalAlpha=(.2+.55*p.s)*Math.min(1,Math.max(0,(x+405)/240))*(.72+.28*sin(t+p.p));dot(g,x,y,.9+p.z*p.z*2.0+q*2.2);}
+   g.globalAlpha=1;g.translate(x0,y0);g.rotate(-.677+sin(t*.28)*.018+cy*.022);const pulse=1+.08*sin(t*1.9);
+   for(const [width,alpha,col] of [[92,.034,'255,83,28'],[27,.095,'255,88,42'],[8,.23,'255,73,23'],[3,.69,'255,65,19'],[1.2,1,'255,168,110']]){
+    const a=g.createLinearGradient(-375,0,440,0);for(const [at,k] of [[0,0],[.15,.28],[.35,.94],[.46,1],[.6,.98],[.78,.57],[1,0]])a.addColorStop(at,'rgba('+col+','+alpha*k+')');
+    g.fillStyle=a;g.fillRect(-375,-width/2,815,width);
+   }
+   const out=((t*.22+.17)%1)*650-320;
+   const trace=g.createLinearGradient(out-68,0,out+3,0);trace.addColorStop(0,'rgba(255,160,110,0)');trace.addColorStop(.98,'rgba(255,225,202,.85)');trace.addColorStop(1,'rgba(255,200,140,0)');g.fillStyle=trace;g.fillRect(out-68,-.85,71,1.7);
+   glow(g,0,0,'255,63,15',102*pulse,.31);glow(g,0,0,'255,104,36',49*pulse,.75);glow(g,0,0,'255,150,96',20*pulse,.95);glow(g,0,0,'255,240,222',9,1);
+   g.fillStyle='#fff';g.beginPath();g.arc(0,0,4.3*pulse,0,6.29);g.fill();g.restore();g.globalCompositeOperation='source-over';
+ }
+ function loop(now){frame=0;if(!playing||document.hidden||!view)return; if(!last||now-last>31){t+=Math.min(.065,(now-last)*.001);last=now;cx+=(tx-cx)*.085;cy+=(ty-cy)*.085;paint()} frame=requestAnimationFrame(loop)}
+ function sync(){cancelAnimationFrame(frame);last=0;button.setAttribute('aria-label',labels[playing?0:1]);button.title=labels[playing?0:1];button.classList.toggle('stopped',!playing);if(playing&&view&&!document.hidden)frame=requestAnimationFrame(loop)}
+ button.addEventListener('click',()=>{playing=!playing;sync()});reduced.addEventListener('change',()=>{playing=!reduced.matches;sync()});
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){zone.addEventListener('pointermove',e=>{if(!playing)return;tx=Math.max(-1,Math.min(1,(e.clientX-px)/(w*.33)));ty=Math.max(-1,Math.min(1,(e.clientY-py)/(.5*h)))});zone.addEventListener('pointerleave',()=>{tx=0;ty=0})}
+ addEventListener('scroll',()=>{if(!playing||!view)return;const p=Math.min(1,window.scrollY/Math.max(1,h*.85));tx=p*1.2;ty=-p*1.3},{passive:true});document.addEventListener('visibilitychange',sync);new IntersectionObserver(([e])=>{view=e.isIntersecting;sync()}).observe(canvas);
+ let wait;const ro=new ResizeObserver(()=>{const b=canvas.getBoundingClientRect();if(!w||!h||Math.abs(w-b.width)>.1||Math.abs(h-b.height)>.1){clearTimeout(wait);wait=setTimeout(fit,85)}});fit();ro.observe(canvas);canvas.classList.add('is-on');sync();
 })();
