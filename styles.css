@@ -534,3 +534,6 @@ html[lang=en] .hero-title{font-size:clamp(44px,5.35vw,79px);line-height:1.1}html
 .profile-brand img[hidden] { display: none; }
 .profile-brand.is-missing { display: grid; place-items: center; color: var(--ink); font-size: clamp(24px, 2.7vw, 36px); letter-spacing: -.025em; }
 .profile-brand.is-missing::before { content: 'WhiteNoise K'; }
+
+/* Keep Japanese research titles inside the year selection on narrow screens. */
+html[lang="ja"] .aitl.focused :is(.t,.a){max-width:100%}
