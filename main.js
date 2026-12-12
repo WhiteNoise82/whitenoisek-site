@@ -1,6 +1,12 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+  const STR = {
+    en: { open: 'Open menu', close: 'Close menu', copied: 'Copied', failed: 'Copy failed' },
+    ja: { open: 'メニューを開く', close: 'メニューを閉じる', copied: 'コピーしました', failed: 'コピーできませんでした' },
+    ko: { open: '메뉴 열기', close: '메뉴 닫기', copied: '복사했어요', failed: '복사 실패' }
+  };
+  const T = STR[root.lang.slice(0, 2)] || STR.ko;
 
   /* ---------- hero entrance + counters ---------- */
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-in')));
@@ -31,7 +37,7 @@
   const isOpen = () => menu.classList.contains('is-open');
   const setMenu = (open, { restoreFocus = true } = {}) => {
     btn.setAttribute('aria-expanded', String(open));
-    btn.querySelector('.menu-label').textContent = open ? '메뉴 닫기' : '메뉴 열기';
+    btn.querySelector('.menu-label').textContent = open ? T.close : T.open;
     menu.classList.toggle('is-open', open);
     menu.inert = !open;
     document.body.style.overflow = open ? 'hidden' : '';
@@ -59,8 +65,8 @@
   document.querySelectorAll('[data-copy]').forEach((b) => {
     const label = b.textContent;
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '복사했어요'; }
-      catch { b.textContent = '복사 실패'; }
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = T.copied; }
+      catch { b.textContent = T.failed; }
       setTimeout(() => (b.textContent = label), 1800);
     });
   });
@@ -112,7 +118,7 @@
     if (keep) setOn(rows[0]);
     pick();
   };
-  readingLine([...document.querySelectorAll('.rules li')]);
+  readingLine([...document.querySelectorAll('.rules li, .aitl li')]);
   readingLine([...document.querySelectorAll('.pipe-list li')], true); // always one bar: starts on 01, stays on the last row it reached
 
   /* ---------- scroll stand-in for hover: buttons, cards, photo, mail light up near the middle ---------- */
