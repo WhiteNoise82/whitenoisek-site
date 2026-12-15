@@ -167,8 +167,12 @@
  const dict={ko:['전체 '+size+'건','연도별 연구','건','주소를 복사했어요','선택된 주소를 복사해 주세요','메뉴'],en:['All '+size,'Research by year',' projects','Address copied','Copy the selected email address','Menu'],ja:['全'+size+'件','年別の研究','件','コピーしました','選択したアドレスをコピーしてください','メニュー']}[lang];
 
  const nav=[...d.querySelectorAll('.nav-links a,.mmenu-nav a,.nav-cta,.mmenu-foot a[href="#contact"]')], sections=[...d.querySelectorAll('main > section[id]')];
+ const locales=[...d.querySelectorAll('.lang a[hreflang]')].map(a=>[a,a.getAttribute('href').split('#')[0]]);
+ function syncLocales(id){for(const [a,url] of locales)a.setAttribute('href',url+id)}
+ function reveal(){const target=d.getElementById(location.hash.slice(1));if(target?.matches('details')){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))}}
+ addEventListener('hashchange',reveal);d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)reveal()});
  let at=null,awaiting=false;
- function point(){awaiting=false;let now='';for(const s of sections){if(s.getBoundingClientRect().top<=innerHeight*.32)now='#'+s.id}if(scrollY+innerHeight>=d.documentElement.scrollHeight-3)now='#contact'; if(now===at)return;at=now;for(const el of nav){if(el.getAttribute('href')===now)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')}}
+ function point(){awaiting=false;let now='';for(const s of sections){if(s.getBoundingClientRect().top<=innerHeight*.32)now='#'+s.id}if(scrollY+innerHeight>=d.documentElement.scrollHeight-3)now='#contact'; const openPanel=[...d.querySelectorAll('details[open]')].find(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.3});const year=d.getElementById('studies');syncLocales(openPanel?'#'+openPanel.id:now==='#ai'&&year.getBoundingClientRect().top<innerHeight*.4?'#studies':now);if(now===at)return;at=now;for(const el of nav){if(el.getAttribute('href')===now)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')}}
  function align(){if(!awaiting){awaiting=true;requestAnimationFrame(point)}}addEventListener('scroll',align,{passive:true});addEventListener('resize',align);point();
  const box=d.querySelector('.aitl'),entries=[...box.querySelectorAll('li')],yearOf=el=>el.querySelector('.y').textContent.trim(),years=[...new Set(entries.map(yearOf))];
  const strip=d.createElement('div');strip.className='axis';strip.setAttribute('role','radiogroup');strip.setAttribute('aria-label',dict[1]);
@@ -179,7 +183,7 @@
  function choose(i,focus){const key=ticks[i].dataset.y,all=key==='*';let count=0;for(const item of entries){item.hidden=!(all||yearOf(item)===key);if(!item.hidden)count++}
    ticks.forEach((e,z)=>{e.setAttribute('aria-checked',String(i===z));e.tabIndex=i===z?0:-1});box.classList.toggle('focused',!all);ticker.textContent=all?'':key;notice.textContent=(all?dict[0]:key+', '+count+(lang==='en'&&count===1?' project':dict[2]));if(focus)ticks[i].focus({preventScroll:true});align()}
  strip.addEventListener('keydown',e=>{const i=ticks.indexOf(e.target);if(i===-1)return;let j=({ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1,Home:0,End:ticks.length-1})[e.key];if(j===undefined)return;e.preventDefault();choose((j+ticks.length)%ticks.length,true)});
- if (years.length) choose(years.length-1,false);
+ if (years.length) choose(years.length-1,false);d.addEventListener('toggle',align,true);reveal();
  const copy=d.querySelector('[data-copy]'),mail=d.querySelector('.mail');const result=d.createElement('p');result.className='copy-result';result.setAttribute('role','status');copy.after(result);let timer;
  copy.addEventListener('click',async()=>{clearTimeout(timer);try{await navigator.clipboard.writeText(copy.dataset.copy);result.textContent=dict[3]}catch{let range=d.createRange();range.selectNodeContents(mail);let selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);result.textContent=dict[4]}timer=setTimeout(()=>{result.textContent=''},4400)});
 })();
