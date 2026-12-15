@@ -556,3 +556,15 @@ html[lang="ja"] .aitl.focused :is(.t,.a){max-width:100%}
 @media(max-width:375px){.hero .actions,html[lang=en] .hero .actions{gap:10px}.hero .actions .btn{font-size:13.5px}.hero .actions .btn-light{padding-inline:14px}.stat dt .sub{font-size:12px}}
 
 #ai .sec-head{margin-bottom:clamp(30px,3vw,46px)}.case-row{padding-block:clamp(24px,2.45vw,36px)}.foot-in time{display:inline-block;margin-top:4px;color:var(--ink-2)}.hero .scan-foot{letter-spacing:0}.hero .lede{text-wrap:pretty}.hero .stat dt .sub{word-break:keep-all}.case-row h3{word-break:normal}html[lang=ko] .case-row h3{word-break:keep-all}
+
+/* AI agents at work */
+.agents .sec-head .body{max-width:760px;margin-top:22px;color:var(--ink-2);font-size:clamp(16px,1.23vw,18px);line-height:1.8}
+.agents .rules-sub:first-of-type{margin-top:0}
+.agents .tools{margin-top:22px}
+.plan{display:grid;gap:14px;margin:0}
+.plan div{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:baseline}
+.plan dt{font-size:14px;color:var(--ink-3);font-weight:500}
+.plan div+div dt{color:var(--signal)}
+.plan dd{color:var(--ink-2);font-size:clamp(15.5px,1.15vw,17px);line-height:1.75;text-wrap:pretty;min-width:0}
+html:is([lang=en],[lang=ja]) .plan div{grid-template-columns:52px 1fr}
+@media(max-width:540px){.plan div,html:is([lang=en],[lang=ja]) .plan div{grid-template-columns:1fr;gap:4px}}
