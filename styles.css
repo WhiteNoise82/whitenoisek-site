@@ -557,3 +557,9 @@ html[lang="ja"] .aitl.focused :is(.t,.a){max-width:100%}
 
 #ai .sec-head{margin-bottom:clamp(30px,3vw,46px)}.case-row{padding-block:clamp(24px,2.45vw,36px)}.foot-in time{display:inline-block;margin-top:4px;color:var(--ink-2)}.hero .scan-foot{letter-spacing:0}.hero .lede{text-wrap:pretty}.hero .stat dt .sub{word-break:keep-all}.case-row h3{word-break:normal}html[lang=ko] .case-row h3{word-break:keep-all}
 
+
+/* 2026-12-26 builder draft */
+.hero .eyebrow{margin-bottom:clamp(16px,2.4vh,26px);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal)}
+.made{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0}
+.made li{font-size:13px;line-height:1.4;color:var(--ink-2);padding:5px 10px;border:1px solid var(--line-2);border-radius:999px}
+.stage.is-now .made li{color:#fff;border-color:var(--signal)}
